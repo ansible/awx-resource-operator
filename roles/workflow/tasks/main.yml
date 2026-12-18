@@ -49,7 +49,7 @@
 
     - name: Set the maximum failed attempts allowed based on the backoffLimit
       set_fact:
-        _failures_allowed: "{{ backoff_limit }} + 1"
+        _failures_allowed: "{{ backoff_limit | int + 1 }}"
 
     - name: Update AnsibleWorkflow status if backoff limit is exceeded
       operator_sdk.util.k8s_status:
