@@ -6,7 +6,7 @@
 - name: Assert JT or WFJT defined
   assert:
     that:
-      - (job_template_name | default('') | length) or (workflow_template_name | default('') | length)
+      - (job_template_name | default('') | length > 0) or (workflow_template_name | default('') | length > 0)
 
 - name: Read K8s job info
   kubernetes.core.k8s_info:
